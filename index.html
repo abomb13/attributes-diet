@@ -440,7 +440,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
           </div>
         </div>
         <div class="calring-info">
-          <h3 id="cal-target-label" aria-live="polite">— kcal target</h3>
+          <h3 id="cal-target-label" aria-live="polite">â kcal target</h3>
           <p>Daily goal</p>
           <div class="calring-remaining" aria-live="polite" aria-atomic="true">
             <span id="cal-remaining-text"></span>
@@ -458,21 +458,21 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
           <div class="macro-bar-bg" role="progressbar" aria-label="Protein" id="bar-protein-aria">
             <div class="macro-bar-fill" id="bar-protein" style="background:var(--protein-color);width:0%"></div>
           </div>
-          <span class="macro-val" id="val-protein">0 / —g</span>
+          <span class="macro-val" id="val-protein">0 / âg</span>
         </div>
         <div class="macro-row" role="listitem">
           <span class="macro-label" style="color:var(--carb-color)">Carbs</span>
           <div class="macro-bar-bg" role="progressbar" aria-label="Carbohydrates" id="bar-carbs-aria">
             <div class="macro-bar-fill" id="bar-carbs" style="background:var(--carb-color);width:0%"></div>
           </div>
-          <span class="macro-val" id="val-carbs">0 / —g</span>
+          <span class="macro-val" id="val-carbs">0 / âg</span>
         </div>
         <div class="macro-row" role="listitem">
           <span class="macro-label" style="color:var(--fat-color)">Fat</span>
           <div class="macro-bar-bg" role="progressbar" aria-label="Fat" id="bar-fat-aria">
             <div class="macro-bar-fill" id="bar-fat" style="background:var(--fat-color);width:0%"></div>
           </div>
-          <span class="macro-val" id="val-fat">0 / —g</span>
+          <span class="macro-val" id="val-fat">0 / âg</span>
         </div>
       </div>
     </div>
@@ -571,8 +571,8 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
     <div class="card">
       <div class="card-title">Meal Frequency</div>
       <div style="font-size:14px;line-height:1.6;color:var(--text2)">
-        <p>Renaissance Diet recommends <strong style="color:var(--text)">3–6 meals per day</strong>, spaced roughly 3–5 hours apart. This keeps muscle protein synthesis elevated while staying practical.</p>
-        <p style="margin-top:10px">At your activity level, aim for <strong style="color:var(--text)">3–4 meals</strong> and 1 optional snack. Front-load protein early — don't save it all for dinner.</p>
+        <p>Renaissance Diet recommends <strong style="color:var(--text)">3â6 meals per day</strong>, spaced roughly 3â5 hours apart. This keeps muscle protein synthesis elevated while staying practical.</p>
+        <p style="margin-top:10px">At your activity level, aim for <strong style="color:var(--text)">3â4 meals</strong> and 1 optional snack. Front-load protein early â don't save it all for dinner.</p>
       </div>
     </div>
 
@@ -596,7 +596,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
     <div class="page-header">
       <div>
         <div class="page-title">Scan</div>
-        <div class="page-subtitle">Barcode · Search · Store prices</div>
+        <div class="page-subtitle">Barcode Â· Search Â· Store prices</div>
       </div>
     </div>
 
@@ -695,9 +695,9 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
           <label for="p-activity">Activity Level</label>
           <select id="p-activity">
             <option value="sedentary">Sedentary (desk job, little exercise)</option>
-            <option value="light">Light (1–2 workouts/week)</option>
-            <option value="moderate">Moderate (3–4 workouts/week)</option>
-            <option value="active">Active (5–6 workouts/week)</option>
+            <option value="light">Light (1â2 workouts/week)</option>
+            <option value="moderate">Moderate (3â4 workouts/week)</option>
+            <option value="active">Active (5â6 workouts/week)</option>
             <option value="veryactive">Very Active (athlete / physical job)</option>
           </select>
         </div>
@@ -720,7 +720,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
         <input type="password" id="api-key-input" placeholder="sk-ant-..." autocomplete="off" aria-describedby="api-key-note">
       </div>
       <div id="api-key-note" class="api-note">
-        Used for smart food search and diet coaching. Stored locally — never sent anywhere except api.anthropic.com.
+        Used for smart food search and diet coaching. Stored locally â never sent anywhere except api.anthropic.com.
         Get a key at <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>.
       </div>
       <button class="btn btn-secondary btn-sm" id="btn-save-key" style="margin-top:10px">Save Key</button>
@@ -771,7 +771,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
 <script>
 'use strict';
 
-// ─── State & Persistence ────────────────────────────────────────────────────
+// âââ State & Persistence ââââââââââââââââââââââââââââââââââââââââââââââââââââ
 
 const STORE_KEY = 'attributes_diet_v3';
 const API_KEY_KEY = 'attributes_diet_apikey';
@@ -820,7 +820,7 @@ if (!state.profile.startDate) {
   saveState();
 }
 
-// ─── Date Utils ─────────────────────────────────────────────────────────────
+// âââ Date Utils âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 
 function today() {
   return new Date().toISOString().slice(0, 10);
@@ -839,7 +839,7 @@ function fmtShort(dateStr) {
   return `${months[parseInt(m)-1]} ${parseInt(d)}`;
 }
 
-// ─── Nutrition Calculations (Renaissance Diet 2.0) ───────────────────────────
+// âââ Nutrition Calculations (Renaissance Diet 2.0) âââââââââââââââââââââââââââ
 
 function computeTargets(profile) {
   const { weight, heightIn, age, sex, activity, goal } = profile;
@@ -880,7 +880,7 @@ function computeTargets(profile) {
   return { tdee, calories: targetCal, protein, carbs, fat };
 }
 
-// ─── Render helpers ──────────────────────────────────────────────────────────
+// âââ Render helpers ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 
 function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
 
@@ -889,9 +889,9 @@ function uid() {
 }
 
 function mealIcon(kcal) {
-  if (kcal >= 500) return '🍖';
-  if (kcal >= 250) return '🥗';
-  return '🥣';
+  if (kcal >= 500) return 'ð';
+  if (kcal >= 250) return 'ð¥';
+  return 'ð¥£';
 }
 
 function renderMealList(meals, containerId, dateStr) {
@@ -906,7 +906,7 @@ function renderMealList(meals, containerId, dateStr) {
       <span style="font-size:20px" aria-hidden="true">${mealIcon(m.kcal || 0)}</span>
       <div style="flex:1;min-width:0">
         <div class="meal-name">${escHtml(m.name)}</div>
-        <div style="font-size:12px;color:var(--text2)">${m.protein||0}P · ${m.carbs||0}C · ${m.fat||0}F</div>
+        <div style="font-size:12px;color:var(--text2)">${m.protein||0}P Â· ${m.carbs||0}C Â· ${m.fat||0}F</div>
       </div>
       <span class="meal-kcal">${m.kcal||0} kcal</span>
       <button class="meal-delete" aria-label="Delete ${escHtml(m.name)}" data-delete-id="${m.id}" data-delete-date="${dateStr || today()}">
@@ -920,7 +920,7 @@ function escHtml(str) {
   return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-// ─── Today Tab ───────────────────────────────────────────────────────────────
+// âââ Today Tab âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 
 function renderToday() {
   const t = today();
@@ -980,7 +980,7 @@ function renderToday() {
   renderMealList(meals, 'today-meal-list', t);
 }
 
-// ─── Log Tab ─────────────────────────────────────────────────────────────────
+// âââ Log Tab âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 
 let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth();
@@ -1014,25 +1014,25 @@ function renderLogDay() {
   renderMealList(meals, 'log-meal-list', selectedDate);
 }
 
-// ─── Plan Tab ────────────────────────────────────────────────────────────────
+// âââ Plan Tab ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 
 function renderPlan() {
   const t = computeTargets(state.profile);
   const { weight, goal } = state.profile;
   const goalLabels = { cut: 'Fat Loss', maintain: 'Maintenance', gain: 'Muscle Gain' };
-  const deficitNote = goal === 'cut' ? '20% deficit — steady fat loss without crashing energy.' :
-    goal === 'gain' ? '10% surplus — lean muscle gain.' : 'Maintenance calories — weight stable.';
+  const deficitNote = goal === 'cut' ? '20% deficit â steady fat loss without crashing energy.' :
+    goal === 'gain' ? '10% surplus â lean muscle gain.' : 'Maintenance calories â weight stable.';
 
   document.getElementById('plan-targets').innerHTML = `
     <div class="plan-block" style="border-left-color:var(--accent)">
       <div class="plan-block-label">Calories (${goalLabels[goal] || 'Goal'})</div>
       <div class="plan-block-val">${t.calories} kcal</div>
-      <div class="plan-block-note">TDEE ${t.tdee} kcal/day · ${deficitNote}</div>
+      <div class="plan-block-note">TDEE ${t.tdee} kcal/day Â· ${deficitNote}</div>
     </div>
     <div class="plan-block" style="border-left-color:var(--protein-color)">
       <div class="plan-block-label">Protein</div>
       <div class="plan-block-val">${t.protein}g</div>
-      <div class="plan-block-note">1g per lb bodyweight — protects muscle in a deficit.</div>
+      <div class="plan-block-note">1g per lb bodyweight â protects muscle in a deficit.</div>
     </div>
     <div class="plan-block" style="border-left-color:var(--carb-color)">
       <div class="plan-block-label">Carbohydrates</div>
@@ -1042,17 +1042,17 @@ function renderPlan() {
     <div class="plan-block" style="border-left-color:var(--fat-color)">
       <div class="plan-block-label">Fat</div>
       <div class="plan-block-val">${t.fat}g</div>
-      <div class="plan-block-note">0.35g per lb — hormonal floor from Renaissance Diet.</div>
+      <div class="plan-block-note">0.35g per lb â hormonal floor from Renaissance Diet.</div>
     </div>
   `;
 
   const lbsPerWeek = goal === 'cut' ? (t.tdee - t.calories) / 3500 * 7 : 0;
   document.getElementById('plan-explanation').innerHTML = `
     <p>Your TDEE (total daily energy expenditure) is estimated at <strong style="color:var(--text)">${t.tdee} kcal</strong> based on your stats and activity level using the Mifflin-St Jeor formula.</p>
-    <p style="margin-top:10px">${goal === 'cut' ? `A <strong style="color:var(--text)">20% deficit</strong> means you're eating ${t.calories} kcal — this creates a ~${Math.round(t.tdee - t.calories)} kcal/day gap, targeting roughly <strong style="color:var(--green)">${lbsPerWeek.toFixed(1)} lbs/week</strong> of fat loss. The Renaissance Diet research supports this rate as sustainable without muscle loss.` :
+    <p style="margin-top:10px">${goal === 'cut' ? `A <strong style="color:var(--text)">20% deficit</strong> means you're eating ${t.calories} kcal â this creates a ~${Math.round(t.tdee - t.calories)} kcal/day gap, targeting roughly <strong style="color:var(--green)">${lbsPerWeek.toFixed(1)} lbs/week</strong> of fat loss. The Renaissance Diet research supports this rate as sustainable without muscle loss.` :
     goal === 'gain' ? `A <strong style="color:var(--text)">10% surplus</strong> at ${t.calories} kcal supports lean muscle gain with minimal fat accumulation. Prioritize progressive overload in training to direct the surplus to muscle.` :
-    `Maintenance keeps weight stable. Adjust up or down by 100–200 kcal/week based on scale trend.`}</p>
-    <p style="margin-top:10px">Prioritize protein every meal. Carbs can fluctuate based on training days — push more carbs to workout days, reduce on rest days.</p>
+    `Maintenance keeps weight stable. Adjust up or down by 100â200 kcal/week based on scale trend.`}</p>
+    <p style="margin-top:10px">Prioritize protein every meal. Carbs can fluctuate based on training days â push more carbs to workout days, reduce on rest days.</p>
   `;
 
   // Weight entries
@@ -1074,7 +1074,7 @@ function renderWeightEntries() {
   `).join('');
 }
 
-// ─── Store Tab ───────────────────────────────────────────────────────────────
+// âââ Store Tab âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 
 function renderPantry() {
   const el = document.getElementById('pantry-list');
@@ -1084,8 +1084,8 @@ function renderPantry() {
   }
   el.innerHTML = state.pantry.map(item => `
     <div class="meal-item" data-pantry-id="${item.id}">
-      <span style="font-size:18px" aria-hidden="true">📦</span>
-      <div class="meal-name">${escHtml(item.name)} <span style="color:var(--text2)">×${item.qty}</span></div>
+      <span style="font-size:18px" aria-hidden="true">ð¦</span>
+      <div class="meal-name">${escHtml(item.name)} <span style="color:var(--text2)">Ã${item.qty}</span></div>
       <button class="meal-delete" aria-label="Remove ${escHtml(item.name)} from pantry" data-pantry-delete="${item.id}">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
       </button>
@@ -1093,7 +1093,7 @@ function renderPantry() {
   `).join('');
 }
 
-// ─── Open Food Facts lookup ──────────────────────────────────────────────────
+// âââ Open Food Facts lookup ââââââââââââââââââââââââââââââââââââââââââââââââââ
 
 function offItemToResult(p) {
   if (!p) return null;
@@ -1127,8 +1127,9 @@ async function lookupBarcode(barcode) {
 }
 
 async function searchOFF(query) {
-  const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1&page_size=5`;
-  const resp = await fetch(url);
+  const fields = 'product_name,brands,nutriments,serving_size,serving_quantity,categories_tags';
+  const url = `https://world.openfoodfacts.org/api/v2/search?q=${encodeURIComponent(query)}&page_size=5&fields=${fields}`;
+  const resp = await fetch(url, { headers: { 'User-Agent': 'AttributesDiet/1.0' } });
   if (!resp.ok) throw new Error('Search failed');
   const data = await resp.json();
   return (data.products || []).map(offItemToResult).filter(Boolean);
@@ -1147,7 +1148,7 @@ function renderFoodResults(items, statusEl, resultsEl) {
       <div class="store-item" role="article" aria-label="${escHtml(item.item_title)}">
         <div class="store-item-info">
           <div class="store-item-name">${escHtml(item.item_title)}</div>
-          ${item.brand ? `<div class="store-item-brand">${escHtml(item.brand)}${item.package_size ? ' · ' + escHtml(item.package_size) : ''}</div>` : ''}
+          ${item.brand ? `<div class="store-item-brand">${escHtml(item.brand)}${item.package_size ? ' Â· ' + escHtml(item.package_size) : ''}</div>` : ''}
           <div class="store-item-macros">
             <span>${n.calories || 0} kcal</span>
             <span style="color:var(--protein-color)">${n.protein_g || 0}P</span>
@@ -1175,7 +1176,7 @@ async function searchFoods(query) {
 
   btn.disabled = true;
   btn.innerHTML = `<span class="spinner"></span>`;
-  statusEl.textContent = 'Searching…';
+  statusEl.textContent = 'Searchingâ¦';
   resultsEl.innerHTML = '';
 
   try {
@@ -1213,7 +1214,7 @@ Return ONLY a valid JSON array, no markdown, no extra text.`;
   btn.textContent = 'Search';
 }
 
-// ─── Barcode camera ──────────────────────────────────────────────────────────
+// âââ Barcode camera ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 
 let cameraStream = null;
 let scannerInterval = null;
@@ -1240,7 +1241,7 @@ async function startCamera() {
             clearInterval(scannerInterval);
             stopCamera();
             const barcode = codes[0].rawValue;
-            statusEl.textContent = `Barcode: ${barcode} — looking up…`;
+            statusEl.textContent = `Barcode: ${barcode} â looking upâ¦`;
             try {
               const item = await lookupBarcode(barcode);
               if (item) renderFoodResults([item], statusEl, resultsEl);
@@ -1249,7 +1250,7 @@ async function startCamera() {
         } catch {}
       }, 400);
     } else {
-      statusEl.textContent = 'Camera open — point at barcode. BarcodeDetector not supported in this browser; use the barcode field below.';
+      statusEl.textContent = 'Camera open â point at barcode. BarcodeDetector not supported in this browser; use the barcode field below.';
     }
   } catch (e) {
     statusEl.textContent = `Camera error: ${e.message}`;
@@ -1264,7 +1265,7 @@ function stopCamera() {
   document.getElementById('btn-open-camera').style.display = '';
 }
 
-// ─── Profile Tab ─────────────────────────────────────────────────────────────
+// âââ Profile Tab âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 
 function loadProfileForm() {
   const p = state.profile;
@@ -1277,12 +1278,12 @@ function loadProfileForm() {
   // Show API key status
   const key = loadApiKey();
   if (key) {
-    document.getElementById('key-status').textContent = '✓ Key saved';
-    document.getElementById('api-key-input').placeholder = 'sk-ant-••••••••';
+    document.getElementById('key-status').textContent = 'â Key saved';
+    document.getElementById('api-key-input').placeholder = 'sk-ant-â¢â¢â¢â¢â¢â¢â¢â¢';
   }
 }
 
-// ─── Navigation ──────────────────────────────────────────────────────────────
+// âââ Navigation ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 
 let currentTab = 'today';
 
@@ -1309,7 +1310,7 @@ function switchTab(tab) {
   else if (tab === 'profile') loadProfileForm();
 }
 
-// ─── Toast ───────────────────────────────────────────────────────────────────
+// âââ Toast âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 
 let toastTimer;
 function toast(msg) {
@@ -1320,7 +1321,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
 }
 
-// ─── Event Listeners ─────────────────────────────────────────────────────────
+// âââ Event Listeners âââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 
 // Nav
 document.getElementById('nav').addEventListener('click', e => {
@@ -1476,9 +1477,9 @@ document.getElementById('profile-form').addEventListener('submit', e => {
 document.getElementById('btn-save-key').addEventListener('click', () => {
   const key = document.getElementById('api-key-input').value.trim();
   saveApiKey(key);
-  document.getElementById('key-status').textContent = key ? '✓ Key saved' : 'Key removed';
+  document.getElementById('key-status').textContent = key ? 'â Key saved' : 'Key removed';
   document.getElementById('api-key-input').value = '';
-  if (key) document.getElementById('api-key-input').placeholder = 'sk-ant-••••••••';
+  if (key) document.getElementById('api-key-input').placeholder = 'sk-ant-â¢â¢â¢â¢â¢â¢â¢â¢';
   toast(key ? 'API key saved' : 'API key removed');
 });
 
@@ -1500,7 +1501,7 @@ document.getElementById('btn-barcode-find').addEventListener('click', async () =
   if (!barcode) return;
   const statusEl = document.getElementById('store-search-status');
   const resultsEl = document.getElementById('store-results');
-  statusEl.textContent = 'Looking up barcode…';
+  statusEl.textContent = 'Looking up barcodeâ¦';
   resultsEl.innerHTML = '';
   try {
     const item = await lookupBarcode(barcode);
@@ -1584,7 +1585,7 @@ document.getElementById('import-file').addEventListener('change', e => {
       switchTab(currentTab); // re-render
       toast('Backup imported');
     } catch (err) {
-      toast('Import failed — invalid file');
+      toast('Import failed â invalid file');
     }
   };
   reader.readAsText(file);
@@ -1600,7 +1601,7 @@ document.getElementById('btn-clear-data').addEventListener('click', () => {
   toast('All data cleared');
 });
 
-// ─── Init ────────────────────────────────────────────────────────────────────
+// âââ Init ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 
 // Set today's date in log form
 document.getElementById('meal-date-select').value = today();
